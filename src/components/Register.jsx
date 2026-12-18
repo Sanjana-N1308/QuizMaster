@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 
-function Register({ onRegister, onShowLogin }) {
+function Register({ onRegister, onShowLogin, onShowWelcome }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -121,6 +121,10 @@ function Register({ onRegister, onShowLogin }) {
         <div className="auth-switch">
           Already have an account?
           <button onClick={onShowLogin}>Login</button>
+        </div>
+
+        <div className="auth-switch">
+          <button onClick={onShowWelcome}>Back to account options</button>
         </div>
       </div>
     </div>

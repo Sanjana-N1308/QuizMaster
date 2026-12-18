@@ -1,6 +1,6 @@
 
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import QuizInstructions from "./components/QuizInstructions";
 import Login from "./components/Login";
 import Register from "./components/Register";
@@ -10,8 +10,8 @@ import Quiz from "./components/Quiz";
 import QuizHistory from "./components/QuizHistory";
 import QuizReview from "./components/QuizReview";
 import Result from "./components/Result";
-import Landing from "./components/Landing";
 import Leaderboard from "./components/Leaderboard";
+import Landing from "./components/Landing";
 
 function App() {
   const [page, setPage] = useState("landing");
@@ -21,24 +21,6 @@ function App() {
   const [reviewSource, setReviewSource] = useState("result");
   const [questionCount, setQuestionCount] = useState(10);
   const [quizMode, setQuizMode] = useState("timed");
-
-  useEffect(() => {
-    const currentUserId = localStorage.getItem(
-      "quizmaster_currentUser"
-    );
-
-    if (!currentUserId) return;
-
-    const users =
-      JSON.parse(localStorage.getItem("quizmaster_users")) || [];
-
-    const user = users.find((u) => u.id === currentUserId);
-
-    if (user) {
-      setCurrentUser(user);
-      setPage("dashboard");
-    }
-  }, []);
 
   const handleLogin = (user) => {
     setCurrentUser(user);
@@ -55,7 +37,11 @@ function App() {
     setCurrentUser(null);
     setSelectedTopic("");
     setQuizResult(null);
+    setReviewSource("result");
+    setQuestionCount(10);
+    setQuizMode("timed");
     setPage("landing");
+    window.location.assign("/");
   };
 
   const handleStartQuiz = (topic) => {
@@ -132,13 +118,24 @@ function App() {
         <Register
           onRegister={handleRegister}
           onShowLogin={() => setPage("login")}
+          onShowWelcome={() => setPage("landing")}
+        />
+      );
+    }
+
+    if (page === "login") {
+      return (
+        <Login
+          onLogin={handleLogin}
+          onShowRegister={() => setPage("register")}
+          onShowWelcome={() => setPage("landing")}
         />
       );
     }
 
     return (
-      <Login
-        onLogin={handleLogin}
+      <Landing
+        onShowLogin={() => setPage("login")}
         onShowRegister={() => setPage("register")}
       />
     );
